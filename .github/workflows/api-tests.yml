@@ -1,0 +1,31 @@
+name: API tests
+
+on:
+  # Runs for every pull request into main, and again after each new push to it
+  pull_request:
+    branches: [main]
+  # Runs after code lands on main
+  push:
+    branches: [main]
+  # Adds a "Run workflow" button in the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api-tests:
+    name: api-tests   # the branch rule on main looks for this name
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      # Newman exits with an error if any test fails, which fails this job
+      - name: Run the Postman tests with Newman in Docker
+        run: >
+          docker run --rm
+          -v "$PWD:/etc/newman"
+          postman/newman:alpine
+          run restful-booker.pipeline.postman_collection.json
+          --timeout-request 30000
