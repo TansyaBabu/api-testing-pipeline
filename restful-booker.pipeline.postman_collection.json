@@ -133,7 +133,7 @@
                   "pm.test('Status code is ' + expected, () => pm.expect(pm.response.code).to.equal(expected));",
                   "pm.test('It is the data I sent', () => {",
                   "  const b = pm.response.json();",
-                  "  pm.expect(b.firstname).to.equal('Wrong');",
+                  "  pm.expect(b.firstname).to.equal('Asha');",
                   "  pm.expect(b.lastname).to.equal('Tester');",
                   "  pm.expect(b.totalprice).to.equal(150);",
                   "  pm.expect(b.depositpaid).to.equal(true);",
