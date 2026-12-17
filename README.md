@@ -17,11 +17,10 @@ The workflow is in `.github/workflows/api-tests.yml`. The branch rule is set in 
 |---|---|
 | `restful-booker.postman_collection.json` | Original tests with the correct expected codes. 6 of 18 checks fail because of issues in the API. |
 | `restful-booker.pipeline.postman_collection.json` | Used by the pipeline. Expects today's codes for the known issues, so a red job means something changed. |
-| `docs/` | Test results and bug reports |
 
 ## Known issues in the API
 
-| Request | Should be | Returns today | Reference |
+| Request | Should be | Returns today | Reference in my report |
 |---|---|---|---|
 | 02 and 09 Create booking | 201 | 200 | Note 1 |
 | 05 Delete booking | 200 | 201 | Note 2 |
@@ -38,3 +37,23 @@ docker run --rm -t -v "${PWD}:/etc/newman" postman/newman:alpine run restful-boo
 ```
 
 The login in the collection is the public demo login from the API's own documentation.
+
+## Pipeline screenshots
+
+All three are from [pull request #1](https://github.com/TansyaBabu/api-testing-pipeline/pull/1).
+
+### 1. A test fails, so the merge is blocked
+
+The required `api-tests` job failed, so the **Merge pull request** button is disabled.
+
+![The api-tests job failed and the merge button is disabled](merge-blocked.png)
+
+### 2. The test is fixed, so the merge is allowed
+
+The same job passed after the fix, so the **Merge pull request** button is active.
+
+![All checks passed and the merge button is active](merge-allowed.png)
+
+### 3. Merged into main
+
+![The pull request is merged into main](merged.png)
